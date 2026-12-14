@@ -1,4 +1,4 @@
-# Scientific Figure Initializer: Whole-First Workflow
+# Whole-First Scientific Figure Workflow
 
 ## Contents
 
@@ -13,7 +13,7 @@
 
 ## 1. Route and Required Gates
 
-Use this route when a task needs a new first draft, automatic cropping, enhanced complex illustrations, or matched source/render evidence.
+Use the full sequence for new generated drafts. For an already accepted reference, retain the original and apply only the relevant stages from step 8 onward. Verify any existing draft lock first. For purely native diagrams follow SKILL.md.
 
 Execute the stages in this order:
 
@@ -24,7 +24,7 @@ Execute the stages in this order:
 5. Show the accepted draft and review summary to the user.
 6. Wait for an explicit user confirmation in chat.
 7. Create and verify `draft_lock.json`.
-8. Detect boundaries and crop assets.
+8. Detect boundaries for required crops. Skip unused raster operations and preserve all review gates.
 9. Rebuild the figure in PowerPoint.
 10. Enhance only eligible complex raster assets.
 11. Audit and reinsert passing enhanced assets.
@@ -153,7 +153,7 @@ Create a task-local JavaScript ES module and use `@oai/artifact-tool`:
 
 - add text, formulas, borders, color fields, and standard shapes as editable native objects;
 - use native connectors for arrows and relationships;
-- create connectors before nodes when practical so edges remain behind entities;
+- create endpoint objects before attaching connectors and verify the final stacking order;
 - add only approved `external-crop` and complex assets as byte-backed PNG images;
 - preserve manifest positions, fit mode, crop, and z-order;
 - export the PPTX and a full-slide PNG render;
@@ -230,10 +230,10 @@ Rerun with `--review-decisions <relative-json-path>`. The script returns success
 
 Stop the workflow when:
 
-- explicit user confirmation is absent;
+- a generated draft lacks explicit user confirmation;
 - a lock hash changes;
 - boundary detection fails;
-- an enhanced asset fails its audit;
+- an enhanced asset fails its audit and the original cannot be retained safely;
 - the PowerPoint render has unintended overlap, clipping, broken connectors, or unresolved placeholders;
 - a panel comparison remains unresolved.
 

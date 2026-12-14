@@ -1,4 +1,4 @@
-# Scientific Figure Initializer: Block Workflow Reference
+# Scientific Figure Builder: Block Workflow Reference
 
 ## Segmentation Table
 
@@ -47,12 +47,13 @@ Rules:
 
 | Object | Class | Native PPT approach | Defer reason |
 | --- | --- | --- | --- |
-| rectangles, rounded rectangles, straight lines, arrows, circles, dots, small bars, tables, dashed boxes, simple axes, simple colored cells | simple-shape | direct composition from the listed standard PPT shapes only | any custom geometry, two or more curves, or non-trivial multi-color tile/block assembly |
-| mini axis plot | complex-icon unless it is only a simple axis and explicitly allowed cells/lines | use an external crop or defer; do not draw dense curves or signal/noise as a substitute | dense signal/noise, two or more curves, or unclear fidelity |
+| residual network with several curved skip paths | native-simple-shape per component | native nodes and anchored connectors, check each branch and merge | ambiguous endpoint or unsupported route |
+| multicolor feature tensor | native-simple-shape per component | repeat editable cells, check dimensions, ordering, occlusion and legend | unknown encoding or misleading depth |
+| experimental plot or microscopy | external-crop or deferred-complex | preserve source pixels or use an authorized data-driven workflow with original data | uncertain provenance or missing data |
 | equipment rendering | complex-icon | external crop or defer; never use a generic placeholder as the finished object | detailed or realistic rendering is not safely shape-composable |
 | h-prime labels | formula | native equation or copied equation object | if no good equation source |
 
-Unknown or borderline objects default to `complex-icon` and `deferred`; do not promote them to `simple-shape` without explicit evidence that they fit the whitelist.
+For borderline schematics, compare a representative native render with the source before reuse. Defer if either meaning or editability remains uncertain.
 
 ## Semantic Review Checklist
 
@@ -71,7 +72,7 @@ Check these before discussing visual polish:
 - Every separable composite material has atomic child entries, or a recorded reason for remaining grouped.
 - Every exact or near-duplicate asset resolves to one canonical asset with alias and placement records.
 - Intentional repeated instances preserve the reference count and positions without duplicate crop files or stacked placements.
-- No forbidden approximation is present: no sparkline for a dense plot, generic box for equipment, custom cube/geometry outside the whitelist, or generic symbols replacing distinct source icons.
+- No measured data, detailed equipment or meaningful distinctions were replaced by schematic approximations.
 - The rendered block was checked against the corresponding reference crop; text presence alone does not pass review.
 
 ## Deletion Rule
@@ -108,5 +109,5 @@ Deduplication:
 - Stacked or excess similar assets found: none / <details>
 
 Ignored Differences:
-- Minor stroke width, spacing, exact plot noise, and non-semantic color variance were ignored.
+- Only visually minor differences with no scientific meaning were ignored.
 ```

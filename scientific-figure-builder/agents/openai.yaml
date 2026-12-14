@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Figure Builder"
+  short_description: "Build editable scientific diagrams in PowerPoint."
+  default_prompt: "Use $scientific-figure-builder to build an editable scientific figure from my brief or reference and verify the rendered result."

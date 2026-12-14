@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit an initializer-managed raster asset before PowerPoint replacement."""
+"""Audit an enhanced raster asset before it may replace the original in PowerPoint."""
 
 from __future__ import annotations
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Scientific Figure Builder"
-  short_description: "Recreate reference diagrams with editable PPT shapes."
-  default_prompt: "Use $scientific-figure-builder to recreate this reference diagram with editable PowerPoint shapes and block-by-block semantic review."

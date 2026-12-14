@@ -1,8 +1,8 @@
-# Scientific Figure Initializer: Artifact Tool Reconstruction Contract
+# Artifact Tool Reconstruction Contract
 
 ## Purpose
 
-Use this contract after semantic segmentation and draft-lock verification. It keeps PowerPoint construction task-specific while making the native-object/raster boundary machine-checkable.
+Use this contract for direct builds and reconstructions. For direct builds use the brief as the semantic source. Verify any applicable draft lock.
 
 Do not bundle one universal figure generator. Create a task-local ES module because scientific figures have different objects, formulas, connector routes, and z-order requirements.
 
@@ -35,10 +35,17 @@ Create `reconstruction_plan.json` under the task output root. Use relative paths
       "semantic_role": "explanatory device illustration",
       "source_class": "external-crop",
       "action": "raster-image",
-      "source_path": "segmentation/cropped_assets/panel-1-device.png",
+      "source_path": "deliverables/cropped_assets/panel-1-device.png",
       "fit": "contain",
       "crop": {"left": 0, "top": 0, "right": 0, "bottom": 0},
       "position": {"left": 90, "top": 190, "width": 210, "height": 180}
+    },
+    {
+      "object_id": "panel-2-frame",
+      "semantic_role": "output panel",
+      "source_class": "native-simple-shape",
+      "action": "native-shape",
+      "position": {"left": 460, "top": 80, "width": 340, "height": 700}
     },
     {
       "object_id": "flow-1",
@@ -91,11 +98,11 @@ Write `rebuild_figure.mjs` in that task work directory. Use JavaScript ES module
 
 ## Construction Order
 
-1. Verify `draft_lock.json`.
+1. Verify `draft_lock.json` for a frozen draft. Direct native briefs require no lock.
 2. Validate `reconstruction_plan.json`.
 3. Create the `Presentation` with the specified slide size.
-4. Add background fields, panel frames, and connector routes.
-5. Add entity shapes above connectors.
+4. Add background fields, frames and endpoint shapes.
+5. Attach connectors and check their stacking order against entities.
 6. Add native text and formulas.
 7. Add approved byte-backed PNG assets.
 8. Apply exact z-order, fit, crop, and frame values.
